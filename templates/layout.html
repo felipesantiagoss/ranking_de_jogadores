@@ -1,0 +1,26 @@
+
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ranking de Jogadores</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>🏆 Ranking de Jogadores</h1>
+        <p class="subtitle">Dados importados de CSV • Top 3 em destaque</p>
+      </div>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <small>Feito com Flask + SQLite + CSV</small>
+      </div>
+    </footer>
+  </body>
+</html>

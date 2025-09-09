@@ -1,0 +1,50 @@
+
+{% extends "layout.html" %}
+{% block content %}
+
+<form method="get" class="list-picker">
+  <label for="lista_id">Lista:</label>
+  <select id="lista_id" name="lista_id" onchange="this.form.submit()">
+    {% for l in listas %}
+      <option value="{{ l.id }}" {{ 'selected' if l.id == lista_id else '' }}>{{ l.nome }}</option>
+    {% endfor %}
+  </select>
+</form>
+
+{% if top3 %}
+<section class="podium">
+  {% for j in top3 %}
+  <article class="podium-card place-{{ loop.index }}">
+    <div class="medal">{{ '🥇' if loop.index==1 else ('🥈' if loop.index==2 else '🥉') }}</div>
+    <h3 class="player-name">{{ j['nome'] }}</h3>
+    <p class="player-meta">Nível {{ j['nivel'] }} • {{ '%.2f'|format(j['pontuacao']) }} pts</p>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="table-wrap">
+  <h2>{{ lista_nome }}</h2>
+  <table class="ranking-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nome</th>
+        <th>Nível</th>
+        <th>Pontuação</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for j in jogadores %}
+      <tr class="{{ 'top' if loop.index <= 3 else '' }}">
+        <td>{{ loop.index }}</td>
+        <td>{{ j['nome'] }}</td>
+        <td>{{ j['nivel'] }}</td>
+        <td>{{ '%.2f'|format(j['pontuacao']) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% endblock %}
